@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunward Terraces — Botanical Gardening Strategy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233d7d47'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffd54f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="theme-spring">
+  <div id="garden-app">
+    <header id="season-calendar-bar" aria-label="Season calendar and weather strip">
+      <div class="brand-cluster">
+        <div class="emblem-badge" aria-hidden="true">ST</div>
+        <div class="brand-text">
+          <div class="game-title">SUNWARD TERRACES</div>
+          <div class="season-subrow">
+            <span id="season-pill" class="season-pill">SPRING</span>
+            <span id="day-counter" class="day-counter">DAY 1 OF 12</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="calendar-days-track" class="calendar-days-track" role="list" aria-label="12-day season forecast"></div>
+
+      <div class="hud-actions-cluster">
+        <div class="stat-chip gold-chip" title="Purse Gold">
+          <span class="chip-label">GOLD</span>
+          <span id="gold-value" class="chip-value">85g</span>
+        </div>
+        <div class="stat-chip weather-chip" title="Today and Tomorrow Weather">
+          <span class="chip-label">FORECAST</span>
+          <span id="forecast-value" class="chip-value">SUN -> RAIN</span>
+        </div>
+        <button id="btn-toggle-drawer" class="hud-btn secondary-btn" type="button" title="Toggle Seed Shop & Orders [C]">
+          SEEDS <kbd>C</kbd>
+        </button>
+        <button id="btn-toggle-audio" class="hud-btn icon-btn" type="button" title="Toggle Garden Audio [M]" aria-pressed="true">
+          SFX
+        </button>
+        <button id="btn-end-day" class="hud-btn primary-btn" type="button" title="Finish Today & Carry Over Soil [E]">
+          END DAY <kbd>E</kbd>
+        </button>
+      </div>
+    </header>
+
+    <main id="garden-stage-wrap">
+      <canvas id="garden-canvas" width="1280" height="630" aria-label="Interactive raised timber garden beds"></canvas>
+
+      <div id="floating-plot-card" class="floating-plot-card hidden" aria-live="polite"></div>
+
+      <aside id="seed-choice-drawer" class="seed-choice-drawer hidden" aria-label="Seasonal seed shop, soil choice, and guild market orders">
+        <div class="drawer-header">
+          <div>
+            <div class="drawer-eyebrow">SEASONAL STRATEGY &amp; MARKET</div>
+            <h2 class="drawer-title">Planting Plan &amp; Guild Orders</h2>
+          </div>
+          <button id="btn-close-drawer" class="drawer-close" type="button" aria-label="Close drawer">X</button>
+        </div>
+
+        <section id="plot-soil-carryover-panel" class="drawer-section carryover-panel">
+          <div class="section-heading">SELECTED BED SOIL (CARRIES OVERNIGHT)</div>
+          <div id="selected-plot-summary" class="plot-summary-grid"></div>
+        </section>
+
+        <section class="drawer-section">
+          <div class="section-heading">CROP PAYOFF SCHEDULES (FAST VS SEASON PEAK)</div>
+          <div id="seed-catalog-list" class="seed-catalog-list"></div>
+        </section>
+
+        <section class="drawer-section">
+          <div class="section-heading">SEASONAL GUILD ORDERS (HARVEST CRATE)</div>
+          <div id="market-orders-list" class="market-orders-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <footer id="inventory-dock" aria-label="Hand tools, seed packets, and harvest basket inventory">
+      <section class="dock-group tools-group" aria-label="Hand tools">
+        <div class="dock-label">TOOLS <span class="hint-keys">[1-4]</span></div>
+        <div id="toolbelt-buttons" class="toolbelt-buttons"></div>
+      </section>
+
+      <section class="dock-group seeds-group" aria-label="Seed packets inventory">
+        <div class="dock-label">SEED PACKETS <span class="hint-keys">[TAB]</span></div>
+        <div id="seed-inventory-strip" class="seed-inventory-strip"></div>
+      </section>
+
+      <section class="dock-group harvest-group" aria-label="Harvest basket inventory">
+        <div class="dock-label-row">
+          <span class="dock-label">HARVEST BASKET</span>
+          <button id="btn-sell-crate" class="sell-crate-btn" type="button" title="Sell all harvested produce at current market rates">
+            SELL ALL +0g
+          </button>
+        </div>
+        <div id="harvest-inventory-strip" class="harvest-inventory-strip"></div>
+      </section>
+    </footer>
+
+    <div id="evening-ledger-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ledger-title">
+      <div class="ledger-card">
+        <div class="ledger-header">
+          <div>
+            <div id="ledger-eyebrow" class="ledger-eyebrow">TWILIGHT GARDEN LEDGER</div>
+            <h2 id="ledger-title" class="ledger-title">Day 5 Complete — Preparing Day 6</h2>
+          </div>
+          <div id="ledger-weather-badge" class="ledger-weather-badge">TOMORROW: GENTLE RAIN</div>
+        </div>
+
+        <div class="ledger-columns">
+          <div class="ledger-panel">
+            <h3>TODAY'S HARVEST &amp; MARKET</h3>
+            <div id="ledger-harvest-rows" class="ledger-rows"></div>
+          </div>
+          <div class="ledger-panel">
+            <h3>CARRYOVER TO TOMORROW</h3>
+            <div id="ledger-carryover-rows" class="ledger-rows"></div>
+          </div>
+        </div>
+
+        <div class="ledger-footer">
+          <div id="ledger-season-tip" class="ledger-tip"></div>
+          <button id="btn-start-next-day" class="next-day-btn" type="button">
+            START DAY 6 <kbd>SPACE</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="status-live-region" class="sr-only" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
